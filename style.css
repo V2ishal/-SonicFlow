@@ -1,7 +1,9 @@
 *{
-  margin:0px;
-  box-sizing:border-box;
-  font-family: ;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  overflow:hidden;
 }
 .app{
   display:flex;
