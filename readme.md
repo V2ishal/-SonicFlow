@@ -1,4 +1,4 @@
-# 🎵 Spotify Web Clone
+  # 🎵 Spotify Web Clone
 
 This is a **Spotify Web Player UI Clone** built using **HTML and CSS**.  
 The project focuses on creating a responsive and modern music player interface similar to Spotify.
