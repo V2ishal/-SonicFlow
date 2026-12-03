@@ -11,22 +11,378 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>Spotify - Web Player: Music for everyone</title>
   </head>
-    <body>
-      <div class="main">
-        <div class="sidebar">
-           <div class="menu">
-            <div id="card">
-            <i class="fa-regular fa-house" style="color:rgb(255, 255, 255);"></i>
-            <a class="home">home</a>
-           </div>
-           <div id="card-two">
-            <i class="fa-solid fa-magnifying-glass" style="color: rgb(255, 255, 255);"></i>
-            <a class="home">search</a>
-          </div>
+  <body>
+    <div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <nav class="nav">
+
+            <a href="#" class="nav-option active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#" class="nav-option">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+        </nav>
+
+
+        <!-- LIBRARY -->
+
+        <section class="library">
+
+            <div class="library-header">
+
+                <div class="library-title">
+                    <img src="assets/icon/library_icon.png" alt="Library">
+                    <span>Your Library</span>
+                </div>
+
+                <div class="library-actions">
+                    <button><i class="fa-solid fa-plus"></i></button>
+                    <button><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+            </div>
+
+
+            <div class="library-content">
+
+                <div class="library-card">
+
+                    <h3>Create your first playlist</h3>
+
+                    <p>It's easy, we'll help you</p>
+
+                    <button class="badge">Create Playlist</button>
+
+                </div>
+
+
+                <div class="library-card">
+
+                    <h3>Let's find some podcasts to follow</h3>
+
+                    <p>We'll keep you updated on new episodes</p>
+
+                    <button class="badge">Browse Podcasts</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- STICKY NAVBAR -->
+
+        <header class="sticky-nav">
+
+            <div class="navigation-buttons">
+
+                <button class="nav-arrow">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="nav-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="nav-actions">
+
+                <button class="premium-btn">Explore Premium</button>
+
+                <button class="install-btn">
+                    <i class="fa-solid fa-circle-arrow-down"></i>
+                    Install App
+                </button>
+
+                <button class="profile-btn">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- RECENTLY PLAYED -->
+
+        <section class="music-section">
+
+            <div class="section-heading">
+
+                <h2>Recently Played</h2>
+
+                <a href="#">Show all</a>
+
+            </div>
+
+
+            <div class="cards-container">
+
+                <article class="music-card">
+
+                    <img src="assets/images/card1img.jpeg" alt="Global Top 50">
+
+                    <h3>Top 50 - Global</h3>
+
+                    <p>Your daily updates of the most played tracks.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TRENDING MUSIC -->
+
+        <section class="music-section">
+
+            <div class="section-heading">
+
+                <h2>Trending Now</h2>
+
+                <a href="#">Show all</a>
+
+            </div>
+
+
+            <div class="cards-container">
+
+                <article class="music-card">
+
+                    <img src="assets/images/card1img.jpeg" alt="Global Music">
+
+                    <h3>Top 50 - Global</h3>
+
+                    <p>Your daily updates of the most played tracks.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card2img.jpeg" alt="India Music">
+
+                    <h3>Top 50 - India</h3>
+
+                    <p>Listen to the latest trending songs.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card3img.jpeg" alt="Trending Hits">
+
+                    <h3>Trending Hits</h3>
+
+                    <p>Discover the most popular music today.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card4img.jpeg" alt="New Releases">
+
+                    <h3>New Releases</h3>
+
+                    <p>Explore fresh music and new artists.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card3img.jpeg" alt="Daily Mix">
+
+                    <h3>Daily Mix</h3>
+
+                    <p>Your personalized music collection.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card4img.jpeg" alt="Popular Hits">
+
+                    <h3>Popular Hits</h3>
+
+                    <p>Enjoy your favourite songs.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FEATURED CHARTS -->
+
+        <section class="music-section">
+
+            <div class="section-heading">
+
+                <h2>Featured Charts</h2>
+
+                <a href="#">Show all</a>
+
+            </div>
+
+
+            <div class="cards-container">
+
+                <article class="music-card">
+
+                    <img src="assets/images/card5img.jpeg" alt="Global Chart">
+
+                    <h3>Top 50 - Global</h3>
+
+                    <p>The most played tracks around the world.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card6img.jpeg" alt="India Chart">
+
+                    <h3>Top 50 - India</h3>
+
+                    <p>The biggest hits from India.</p>
+
+                </article>
+
+
+                <article class="music-card">
+
+                    <img src="assets/images/card1img.jpeg" alt="Viral Chart">
+
+                    <h3>Viral 50</h3>
+
+                    <p>Discover what's trending right now.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="content-footer">
+
+            <div class="footer-line"></div>
+
+            <p>© 2026 Spotify Clone</p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- MUSIC PLAYER -->
+
+    <footer class="music-player">
+
+
+        <!-- ALBUM INFO -->
+
+        <div class="album">
+
+            <img src="assets/images/album_picture.jpeg" alt="Album" class="album-image">
+
+            <div class="album-info">
+
+                <h4>Daylight</h4>
+
+                <p>David Kushner</p>
+
+            </div>
+
+            <button class="like-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
         </div>
-      </div>
-       <div class="main-content"></div>
-        <div class="music-player"></div>
-    </div>
-    </body>
+
+
+
+        <!-- PLAYER CONTROLS -->
+
+        <div class="player">
+
+            <div class="player-controls">
+
+                <img src="assets/icon/player_icon1.png" alt="Shuffle">
+
+                <img src="assets/icon/player_icon2.png" alt="Previous">
+
+                <img src="assets/icon/player_icon3.png" alt="Play" class="play-icon">
+
+                <img src="assets/icon/player_icon4.png" alt="Next">
+
+                <img src="assets/icon/player_icon5.png" alt="Repeat">
+
+            </div>
+
+
+            <div class="playback-bar">
+
+                <span>0:00</span>
+
+                <input type="range" min="0" max="100" value="40">
+
+                <span>3:33</span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VOLUME CONTROLS -->
+
+        <div class="volume-controls">
+
+            <i class="fa-solid fa-list"></i>
+
+            <i class="fa-solid fa-desktop"></i>
+
+            <i class="fa-solid fa-volume-high"></i>
+
+            <input type="range" min="0" max="100" value="60">
+
+        </div>
+    </footer>
+</div>
+</body>
 </html>           

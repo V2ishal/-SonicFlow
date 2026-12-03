@@ -1,65 +1,670 @@
-*{
-    padding:0px;
-    margin:0px;
-    box-sizing: border-box;
-}
-html{
-    border:7px solid green;
-}
-body{
-    border:7px solid red;
-}
-.main{
-    height:100vh;
-    border:7px solid rgb(6, 42, 241);
-    display:flex;
-    padding:5px;
-    flex-direction: row;
-}
-.sidebar{
-    width:300px;
-    border:5px solid rgb(238, 3, 250);
-    border-radius:15px;
-}
-.main-content{
-    border:5px solid rgb(25, 0, 255);
-    flex:1;
-}
-.music-player{
-    border:5px solid rgb(26, 229, 15);
-    position:fixed;
-    height:100px;
-    bottom:0px;
-    width:100%;
-    left:0px;
-    opacity:0;
-}
-.menu{
-    background-color: rgb(45, 41, 41);
-    padding:5px;
-    border-radius:15px;
-}
-.menu i{
-    font-size:30px;
-    margin-left:10px;
-}
-.home{
-    color:white;
-    font-size:20px;
-}
-.menu a{
-    margin-left:10px;
-}
-#card{
-    padding:5px;
-}
-#card-two{
-    padding:5px;
-}
-#card i{
-  font-size:1.5rem;
-}
-#card-two i{
-  font-size:1.5rem;
+* =========================
+GLOBAL STYLES
+========================= */
+
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
 }
 
+body {
+font-family: "Montserrat", sans-serif;
+background-color: #000;
+color: #fff;
+overflow: hidden;
+}
+
+button {
+font-family: inherit;
+cursor: pointer;
+border: none;
+}
+
+/* =========================
+MAIN APP LAYOUT
+========================= */
+
+.app {
+display: grid;
+grid-template-columns: 280px minmax(0, 1fr);
+grid-template-rows: minmax(0, 1fr) 90px;
+gap: 8px;
+height: 100vh;
+padding: 8px;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar {
+grid-column: 1;
+grid-row: 1;
+
+display: flex;
+flex-direction: column;
+gap: 8px;
+
+min-height: 0;
+
+}
+
+/* NAVIGATION */
+
+.nav {
+background-color: #121212;
+border-radius: 12px;
+padding: 12px;
+}
+
+.nav-option {
+display: flex;
+align-items: center;
+gap: 16px;
+
+padding: 12px;
+color: #b3b3b3;
+text-decoration: none;
+
+font-size: 15px;
+font-weight: 600;
+
+transition: color 0.2s;
+
+}
+
+.nav-option:hover,
+.nav-option.active {
+color: #fff;
+}
+
+.nav-option i {
+font-size: 20px;
+}
+
+/* LIBRARY */
+
+.library {
+flex: 1;
+min-height: 0;
+
+background-color: #121212;
+border-radius: 12px;
+
+display: flex;
+flex-direction: column;
+
+}
+
+/* LIBRARY HEADER */
+
+.library-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+padding: 20px 16px;
+
+}
+
+.library-title {
+display: flex;
+align-items: center;
+gap: 12px;
+
+color: #b3b3b3;
+font-size: 14px;
+font-weight: 700;
+
+}
+
+.library-title img {
+width: 22px;
+height: 22px;
+}
+
+.library-actions {
+display: flex;
+gap: 18px;
+}
+
+.library-actions button {
+background: transparent;
+color: #b3b3b3;
+font-size: 18px;
+}
+
+.library-actions button:hover {
+color: white;
+}
+
+/* LIBRARY CARDS */
+
+.library-content {
+padding: 8px 12px;
+overflow-y: auto;
+}
+
+.library-card {
+background-color: #242424;
+border-radius: 10px;
+
+padding: 18px 16px;
+margin-bottom: 16px;
+
+}
+
+.library-card h3 {
+font-size: 14px;
+margin-bottom: 12px;
+}
+
+.library-card p {
+color: #b3b3b3;
+font-size: 12px;
+margin-bottom: 18px;
+line-height: 1.5;
+}
+
+/* BADGE BUTTON */
+
+.badge {
+background-color: white;
+color: black;
+
+border-radius: 30px;
+padding: 10px 16px;
+
+font-size: 12px;
+font-weight: 700;
+
+transition: transform 0.2s;
+
+}
+
+.badge:hover {
+transform: scale(1.05);
+}
+
+/* =========================
+MAIN CONTENT
+========================= */
+
+.main-content {
+grid-column: 2;
+grid-row: 1;
+
+min-width: 0;
+min-height: 0;
+
+overflow-y: auto;
+
+background: linear-gradient(
+    180deg,
+    #242424 0%,
+    #121212 40%
+);
+
+border-radius: 12px;
+padding: 0 28px;
+
+scrollbar-width: thin;
+scrollbar-color: #555 transparent;
+
+}
+
+/* =========================
+STICKY NAVIGATION
+========================= */
+
+.sticky-nav {
+position: sticky;
+top: 0;
+z-index: 10;
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+padding: 16px 0;
+
+background: rgba(24, 24, 24, 0.95);
+backdrop-filter: blur(12px);
+
+}
+
+.navigation-buttons,
+.nav-actions {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+/* NAV ARROWS */
+
+.nav-arrow {
+width: 36px;
+height: 36px;
+
+border-radius: 50%;
+background-color: #050505;
+color: white;
+
+font-size: 14px;
+
+}
+
+/* NAV BUTTONS */
+
+.premium-btn,
+.install-btn {
+padding: 10px 18px;
+
+border-radius: 30px;
+
+font-size: 12px;
+font-weight: 700;
+
+transition: transform 0.2s;
+
+}
+
+.premium-btn:hover,
+.install-btn:hover {
+transform: scale(1.05);
+}
+
+.premium-btn {
+background-color: white;
+color: black;
+}
+
+.install-btn {
+background-color: #050505;
+color: white;
+}
+
+.profile-btn {
+width: 36px;
+height: 36px;
+
+border-radius: 50%;
+background-color: #333;
+color: white;
+
+font-size: 15px;
+
+}
+
+/* =========================
+MUSIC SECTIONS
+========================= */
+
+.music-section {
+margin-top: 32px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+margin-bottom: 18px;
+
+}
+
+.section-heading h2 {
+font-size: 23px;
+font-weight: 700;
+}
+
+.section-heading a {
+color: #b3b3b3;
+text-decoration: none;
+
+font-size: 12px;
+font-weight: 700;
+
+}
+
+.section-heading a:hover {
+text-decoration: underline;
+color: white;
+}
+
+/* =========================
+MUSIC CARDS
+========================= */
+
+.cards-container {
+display: grid;
+
+grid-template-columns: repeat(
+    auto-fill,
+    minmax(160px, 1fr)
+);
+
+gap: 16px;
+
+}
+
+.music-card {
+min-width: 0;
+
+padding: 14px;
+
+border-radius: 10px;
+background-color: #181818;
+
+cursor: pointer;
+
+transition: background-color 0.25s ease;
+
+}
+
+.music-card:hover {
+background-color: #282828;
+}
+
+/* CARD IMAGE */
+
+.music-card img {
+width: 100%;
+aspect-ratio: 1 / 1;
+
+object-fit: cover;
+
+border-radius: 8px;
+margin-bottom: 12px;
+
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+}
+
+/* CARD TITLE */
+
+.music-card h3 {
+font-size: 14px;
+font-weight: 700;
+
+margin-bottom: 8px;
+
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+
+}
+
+/* CARD DESCRIPTION */
+
+.music-card p {
+color: #a7a7a7;
+
+font-size: 12px;
+line-height: 1.6;
+
+}
+
+/* =========================
+CONTENT FOOTER
+========================= */
+
+.content-footer {
+margin-top: 80px;
+padding: 30px 0;
+
+color: #a7a7a7;
+font-size: 12px;
+
+}
+
+.footer-line {
+height: 1px;
+background-color: #333;
+
+margin-bottom: 25px;
+
+}
+
+/* =========================
+MUSIC PLAYER
+========================= */
+
+.music-player {
+grid-column: 1 / -1;
+grid-row: 2;
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+min-width: 0;
+
+background-color: #000;
+padding: 8px 12px;
+
+}
+
+/* ALBUM */
+
+.album {
+width: 30%;
+
+display: flex;
+align-items: center;
+gap: 14px;
+
+min-width: 0;
+
+}
+
+.album-image {
+width: 55px;
+height: 55px;
+
+object-fit: cover;
+border-radius: 5px;
+
+}
+
+.album-info {
+min-width: 0;
+}
+
+.album-info h4 {
+font-size: 13px;
+margin-bottom: 5px;
+}
+
+.album-info p {
+color: #b3b3b3;
+font-size: 11px;
+}
+
+.like-btn {
+background: transparent;
+color: #b3b3b3;
+font-size: 17px;
+}
+
+/* PLAYER CENTER */
+
+.player {
+width: 40%;
+max-width: 550px;
+}
+
+.player-controls {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 22px;
+
+margin-bottom: 10px;
+
+}
+
+.player-controls img {
+height: 16px;
+width: auto;
+
+opacity: 0.7;
+cursor: pointer;
+
+transition: opacity 0.2s;
+
+}
+
+.player-controls img:hover {
+opacity: 1;
+}
+
+.player-controls .play-icon {
+height: 30px;
+opacity: 1;
+}
+
+/* PLAYBACK BAR */
+
+.playback-bar {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+}
+
+.playback-bar span {
+color: #b3b3b3;
+font-size: 10px;
+}
+
+.playback-bar input,
+.volume-controls input {
+appearance: none;
+height: 4px;
+
+border-radius: 20px;
+background: #555;
+
+cursor: pointer;
+
+}
+
+.playback-bar input {
+width: 80%;
+}
+
+.playback-bar input::-webkit-slider-thumb,
+.volume-controls input::-webkit-slider-thumb {
+appearance: none;
+
+width: 12px;
+height: 12px;
+
+border-radius: 50%;
+background-color: white;
+
+}
+
+/* VOLUME CONTROLS */
+
+.volume-controls {
+width: 25%;
+
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: 18px;
+
+color: #b3b3b3;
+
+}
+
+.volume-controls i {
+font-size: 14px;
+cursor: pointer;
+}
+
+.volume-controls input {
+width: 90px;
+}
+
+/* =========================
+RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+.sidebar {
+    width: 220px;
+}
+
+.app {
+    grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.main-content {
+    padding: 0 18px;
+}
+
+.cards-container {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(140px, 1fr)
+    );
+}
+
+.premium-btn {
+    display: none;
+}
+
+}
+
+@media (max-width: 650px) {
+
+.app {
+    grid-template-columns: 1fr;
+}
+
+.sidebar {
+    display: none;
+}
+
+.main-content {
+    grid-column: 1;
+    padding: 0 14px;
+}
+
+.cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.music-card {
+    padding: 10px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.volume-controls {
+    display: none;
+}
+
+.album {
+    width: 35%;
+}
+
+.player {
+    width: 65%;
+}
+
+.music-player {
+    padding: 8px;
+}
+
+}
