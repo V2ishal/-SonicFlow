@@ -131,3 +131,342 @@ body{
   /* height:100vh;
   z-index:2; */
 }
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    height: calc(100vh - 90px);
+
+    overflow-y: auto;
+
+    background: linear-gradient(
+        180deg,
+        #242424,
+        #121212 40%
+    );
+
+    border-radius: 1rem;
+    padding: 0 1.5rem 2rem;
+    color: white;
+}
+
+
+/* STICKY NAVBAR */
+
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem 0;
+
+    background: rgba(24, 24, 24, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+.nav-arrows,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-arrows button,
+.profile-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #050505;
+    color: white;
+
+    cursor: pointer;
+}
+
+.premium-btn,
+.install-btn {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 2rem;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.premium-btn {
+    background: white;
+    color: black;
+}
+
+.install-btn {
+    background: #050505;
+    color: white;
+}
+
+
+/* MUSIC SECTION */
+
+.music-section {
+    margin-top: 2rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 1.2rem;
+}
+
+.section-header h2 {
+    font-size: 1.4rem;
+}
+
+.section-header a {
+    color: #b3b3b3;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* MUSIC CARDS */
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.music-card {
+    width: 180px;
+    min-width: 0;
+
+    padding: 0.9rem;
+
+    border-radius: 0.75rem;
+    background: #181818;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.music-card:hover {
+    background: #282828;
+}
+
+.music-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    border-radius: 0.5rem;
+
+    margin-bottom: 0.8rem;
+}
+
+.music-card h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.music-card p {
+    color: #a7a7a7;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+
+/* FOOTER */
+
+.content-footer {
+    margin-top: 5rem;
+    padding: 2rem 0;
+
+    color: #a7a7a7;
+    font-size: 0.75rem;
+}
+
+.footer-line {
+    height: 1px;
+    background: #333;
+    margin-bottom: 1.5rem;
+}
+
+
+/* =====================
+   MUSIC PLAYER
+===================== */
+
+.music-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0.5rem 1rem;
+
+    background: #000;
+    color: white;
+}
+
+
+/* ALBUM */
+
+.album {
+    width: 25%;
+
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.album > img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 0.3rem;
+}
+
+.album-info h4 {
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.album-info p {
+    color: #b3b3b3;
+    font-size: 0.7rem;
+}
+
+.album > i {
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+
+/* PLAYER CENTER */
+
+.player {
+    width: 50%;
+    max-width: 550px;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+
+    margin-bottom: 0.7rem;
+}
+
+.player-controls img {
+    height: 1rem;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.player-controls img:hover {
+    opacity: 1;
+}
+
+.player-controls .play-icon {
+    height: 2rem;
+    opacity: 1;
+}
+
+
+/* PLAYBACK BAR */
+
+.playback-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.playback-bar span {
+    font-size: 0.7rem;
+    color: #b3b3b3;
+}
+
+.playback-bar input {
+    width: 75%;
+    cursor: pointer;
+    accent-color: #1ed760;
+}
+
+
+/* PLAYER OPTIONS */
+
+.player-options {
+    width: 25%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.player-options i {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+.player-options input {
+    width: 80px;
+    accent-color: #1ed760;
+    cursor: pointer;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .music-card {
+        width: 160px;
+    }
+
+    .premium-btn {
+        display: none;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .music-card {
+        width: calc(50% - 0.5rem);
+    }
+
+    .main-content {
+        padding: 0 1rem 2rem;
+    }
+
+    .player-options {
+        display: none;
+    }
+
+    .album {
+        width: 35%;
+    }
+
+    .player {
+        width: 65%;
+    }
+
+}
